@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Cantinho Mágico ❤️</title>
+    <style>
+        body {
+            margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh;
+            font-family: 'Georgia', serif; color: #4a2b3f; overflow: hidden;
+            background-image: linear-gradient(rgba(255, 228, 225, 0.4), rgba(255, 228, 225, 0.4)), url('https://img.freepik.com/vetores-gratis/fundo-de-videogame-pixel-art-com-quarto-aconchegante_23-2148825227.jpg');
+            background-size: cover; background-position: center;
+        }
+
+        .book-container {
+            background: rgba(253, 245, 230, 0.98); padding: 20px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); width: 85%; max-width: 320px; text-align: center;
+            border: 3px solid #d02090; position: relative; animation: fadeIn 0.8s;
+        }
+
+        .hidden { display: none !important; }
+        h2 { color: #d02090; font-size: 1.3rem; margin-bottom: 10px; }
+        p { font-size: 0.95rem; line-height: 1.4; min-height: 45px; }
+
+        button {
+            background-color: #ff69b4; color: white; border: none; padding: 10px 18px;
+            border-radius: 30px; cursor: pointer; margin: 5px; font-weight: bold;
+            box-shadow: 0 4px 8px rgba(255, 105, 180, 0.3); -webkit-tap-highlight-color: transparent;
+        }
+
+        .photo-frame { width: 100%; height: 280px; background: #eee; border-radius: 10px; margin-bottom: 10px; overflow: hidden; border: 2px solid #ffb6c1; display: flex; align-items: center; justify-content: center; }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div class="book-container" id="pag1">
+        <h2>Nosso Cantinho Mágico ❤️</h2>
+        <p id="typed-text"></p>
+        <button onclick="changePage('pag1', 'pag2')">Virar a página ✨</button>
+    </div>
+
+    <div id="pag2" class="book-container hidden">
+        <div style="font-size: 2rem;">🐱📚</div>
+        <h2>Capítulo Favorito</h2>
+        <p>Sem vocẽ minha não tem  sentido. 🌸</p>
+        <button onclick="changePage('pag2', 'pag3')">Nossa Máquina do Tempo 🕰️</button>
+    </div>
+
+    <div id="pag3" class="book-container hidden">
+        <h2>Nossas Memórias 📸</h2>
+        <div class="photo-frame">
+            <img id="foto-exibida" src="" alt="Nossa memória">
+        </div>
+        <p id="legenda-foto" style="font-style: italic; color: #d02090; font-weight: bold;"></p>
+        <div>
+            <button onclick="prevFoto()">⬅️</button>
+            <button onclick="nextFoto()">➡️</button>
+        </div>
+        <button onclick="changePage('pag3', 'pag1')" style="background: #ccc; font-size: 0.7rem; margin-top: 15px;">Recomeçar</button>
+    </div>
+
+    <script>
+        const memorias = [
+            { url: "https://i.postimg.cc/KKxpSHDt/IMG-0478.jpg", legenda: "Cada beijo seu me faz flutuar! ❤️" },
+            { url: "https://i.postimg.cc/nXvSWJ76/IMG-1920.jpg", legenda: "Amo nossas bobeiras e esse seu sorriso. 😍" },
+            { url: "https://i.postimg.cc/FfNC5BVj/IMG-8633.jpg", legenda: "Momentos engraçados com você são os meus favoritos! 😂✨" }
+        ];
+
+        let fotoAtual = 0;
+        const textToType = "O tempo voa... Mas cada segundo com você é especial. ✨";
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < textToType.length) {
+                document.getElementById("typed-text").innerHTML += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 60);
+            }
+        }
+        window.onload = typeWriter;
+
+        function changePage(atual, proxima) {
+            document.getElementById(atual).classList.add('hidden');
+            document.getElementById(proxima).classList.remove('hidden');
+            if(proxima === 'pag3') atualizarFoto();
+        }
+
+        function atualizarFoto() {
+            const foto = memorias[fotoAtual];
+            const imgElement = document.getElementById("foto-exibida");
+            imgElement.style.opacity = 0;
+            setTimeout(() => {
+                imgElement.src = foto.url;
+                document.getElementById("legenda-foto").innerText = foto.legenda;
+                imgElement.style.opacity = 1;
+            }, 200);
+        }
+
+        function nextFoto() {
+            fotoAtual = (fotoAtual + 1) % memorias.length;
+            atualizarFoto();
+        }
+
+        function prevFoto() {
+            fotoAtual = (fotoAtual - 1 + memorias.length) % memorias.length;
+            atualizarFoto();
+        }
+    </script>
+</body>
+</html>
